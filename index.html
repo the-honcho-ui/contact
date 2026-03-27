@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Let's Work Together</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-deep:    #080b14;
+      --bg-mid:     #0d1220;
+      --glass-bg:   rgba(255, 255, 255, 0.04);
+      --glass-border: rgba(255, 255, 255, 0.10);
+      --glass-hover: rgba(255, 255, 255, 0.07);
+
+      --accent:     #6ee7b7;        /* mint */
+      --accent-2:   #818cf8;        /* indigo */
+      --accent-glow: rgba(110, 231, 183, 0.18);
+
+      --text-primary:   #f0f4ff;
+      --text-secondary: rgba(240, 244, 255, 0.52);
+      --text-label:     rgba(240, 244, 255, 0.70);
+
+      --input-bg:    rgba(255, 255, 255, 0.05);
+      --input-focus: rgba(110, 231, 183, 0.12);
+      --input-border: rgba(255, 255, 255, 0.10);
+      --input-border-focus: rgba(110, 231, 183, 0.55);
+
+      --success-bg:  rgba(110, 231, 183, 0.10);
+      --success-border: rgba(110, 231, 183, 0.35);
+
+      --radius-card: 24px;
+      --radius-input: 12px;
+      --radius-btn: 12px;
+
+      --font-display: 'Syne', sans-serif;
+      --font-body:    'DM Sans', sans-serif;
+
+      --transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    html {
+      min-height: 100%;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-deep);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 3rem 1.25rem;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ── Background layers ── */
+    .bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .bg-canvas::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 55% at 18% 25%, rgba(129, 140, 248, 0.18) 0%, transparent 65%),
+        radial-gradient(ellipse 60% 50% at 82% 75%, rgba(110, 231, 183, 0.13) 0%, transparent 65%),
+        radial-gradient(ellipse 80% 60% at 50% 110%, rgba(16, 22, 42, 0.9) 0%, transparent 70%);
+    }
+
+    /* Subtle noise grain */
+    .bg-canvas::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+      opacity: 0.6;
+    }
+
+    /* Floating orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      animation: drift 14s ease-in-out infinite alternate;
+    }
+    .orb-1 {
+      width: 340px; height: 340px;
+      background: rgba(129, 140, 248, 0.13);
+      top: -80px; left: -60px;
+      animation-duration: 17s;
+    }
+    .orb-2 {
+      width: 260px; height: 260px;
+      background: rgba(110, 231, 183, 0.11);
+      bottom: -60px; right: -40px;
+      animation-duration: 12s;
+      animation-delay: -4s;
+    }
+    .orb-3 {
+      width: 180px; height: 180px;
+      background: rgba(251, 191, 36, 0.07);
+      top: 55%; left: 60%;
+      animation-duration: 20s;
+      animation-delay: -9s;
+    }
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(30px, 20px) scale(1.07); }
+    }
+
+    /* ── Card ── */
+    .card-wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 520px;
+      animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(28px) scale(0.98); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-card);
+      backdrop-filter: blur(28px) saturate(160%);
+      -webkit-backdrop-filter: blur(28px) saturate(160%);
+      padding: 2.75rem 2.5rem 2.5rem;
+      box-shadow:
+        0 4px 6px rgba(0,0,0,0.25),
+        0 24px 60px rgba(0,0,0,0.45),
+        inset 0 1px 0 rgba(255,255,255,0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Card inner shimmer */
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18) 40%, rgba(110,231,183,0.25) 60%, transparent);
+    }
+
+    /* ── Header ── */
+    .card-header {
+      margin-bottom: 2rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-glow);
+      border: 1px solid rgba(110, 231, 183, 0.22);
+      padding: 4px 12px 4px 8px;
+      border-radius: 100px;
+      margin-bottom: 1rem;
+    }
+    .badge-dot {
+      width: 6px; height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 4.5vw, 2.15rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+    .card-title span {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .card-sub {
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ── Form ── */
+    .form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    label {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--text-label);
+      padding-left: 2px;
+      transition: color var(--transition);
+    }
+
+    .field:focus-within label {
+      color: var(--accent);
+    }
+
+    input, textarea {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: var(--radius-input);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 400;
+      padding: 0.72rem 1rem;
+      outline: none;
+      transition:
+        border-color var(--transition),
+        background var(--transition),
+        box-shadow var(--transition);
+      -webkit-appearance: none;
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: rgba(240, 244, 255, 0.28);
+      font-weight: 300;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--input-border-focus);
+      background: var(--input-focus);
+      box-shadow: 0 0 0 3px rgba(110, 231, 183, 0.08), 0 1px 4px rgba(0,0,0,0.3);
+    }
+
+    input:hover:not(:focus), textarea:hover:not(:focus) {
+      border-color: rgba(255,255,255,0.17);
+      background: var(--glass-hover);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+      line-height: 1.6;
+    }
+
+    /* ── Button ── */
+    .btn-wrap {
+      margin-top: 0.4rem;
+      position: relative;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 0.85rem 1.5rem;
+      border: none;
+      border-radius: var(--radius-btn);
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #0a1a12;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--accent) 0%, #34d399 50%, var(--accent-2) 100%);
+      background-size: 200% 200%;
+      background-position: 0% 50%;
+      transition:
+        background-position 0.5s ease,
+        transform var(--transition),
+        box-shadow var(--transition);
+      box-shadow:
+        0 4px 20px rgba(110, 231, 183, 0.25),
+        0 1px 3px rgba(0,0,0,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .btn:hover {
+      background-position: 100% 50%;
+      transform: translateY(-2px);
+      box-shadow:
+        0 8px 30px rgba(110, 231, 183, 0.35),
+        0 2px 8px rgba(0,0,0,0.35);
+    }
+    .btn:hover::after { opacity: 1; }
+
+    .btn:active {
+      transform: translateY(0px);
+      box-shadow: 0 4px 14px rgba(110, 231, 183, 0.2);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-icon {
+      width: 18px; height: 18px;
+      transition: transform var(--transition);
+      flex-shrink: 0;
+    }
+    .btn:hover .btn-icon {
+      transform: translate(3px, -2px);
+    }
+
+    /* Loading spinner inside btn */
+    .spinner {
+      width: 16px; height: 16px;
+      border: 2px solid rgba(10, 26, 18, 0.35);
+      border-top-color: #0a1a12;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .btn.loading .spinner { display: block; }
+    .btn.loading .btn-text,
+    .btn.loading .btn-icon { display: none; }
+
+    /* ── Success ── */
+    .success {
+      display: none;
+      align-items: flex-start;
+      gap: 1rem;
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      border-radius: var(--radius-input);
+      padding: 1.1rem 1.2rem;
+      margin-top: 0.6rem;
+      animation: pop-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .success.show { display: flex; }
+
+    @keyframes pop-in {
+      from { opacity: 0; transform: scale(0.95) translateY(6px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .success-icon {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, var(--accent), #34d399);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 16px rgba(110, 231, 183, 0.35);
+    }
+    .success-icon svg { width: 18px; height: 18px; }
+
+    .success-body h4 {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+    .success-body p {
+      font-size: 0.82rem;
+      font-weight: 300;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* ── Footer ── */
+    .card-footer {
+      margin-top: 1.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .footer-link {
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: color var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .footer-link:hover { color: var(--accent); }
+    .footer-link svg { width: 13px; height: 13px; opacity: 0.7; }
+
+    .footer-note {
+      font-size: 0.72rem;
+      color: rgba(240, 244, 255, 0.25);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 520px) {
+      .card { padding: 2rem 1.4rem 1.75rem; }
+      .field-row { grid-template-columns: 1fr; gap: 1.1rem; }
+      .card-footer { flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+    }
+
+    @media (max-width: 380px) {
+      .card { padding: 1.6rem 1.1rem 1.5rem; }
+      .card-title { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background -->
+  <div class="bg-canvas">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Contact Card -->
+  <div class="card-wrap">
+    <div class="card">
+
+      <div class="card-header">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          Available for work
+        </div>
+        <h1 class="card-title">Let's build something<br /><span>remarkable.</span></h1>
+        <p class="card-sub">Have a project in mind? Drop me a line and I'll get back to you within 24 hours.</p>
+      </div>
+
+      <form class="form" action="https://formspree.io/f/mdapkpnw" method="post" id="contactForm" novalidate>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="name">Full Name</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Alex Rivera"
+              autocomplete="name"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="email">Email Address</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="alex@studio.co"
+              autocomplete="email"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="subject">Subject</label>
+          <input
+            type="text"
+            id="subject"
+            name="subject"
+            placeholder="Web design for my startup"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea
+            id="message"
+            name="message"
+            placeholder="Tell me about your project — timeline, scope, and what you're trying to achieve..."
+            required
+          ></textarea>
+        </div>
+
+        <div class="btn-wrap">
+          <button type="submit" class="btn" id="submitBtn">
+            <span class="btn-text">Send Message</span>
+            <!-- Arrow icon -->
+            <svg class="btn-icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 10h12M10 4l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="spinner"></div>
+          </button>
+        </div>
+
+        <!-- Success message -->
+        <div class="success" id="successMsg" role="alert" aria-live="polite">
+          <div class="success-icon">
+            <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 10l4.5 4.5L16 6" stroke="#0a1a12" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="success-body">
+            <h4>Message sent!</h4>
+            <p>Thanks for reaching out. I'll review your message and be in touch shortly.</p>
+          </div>
+        </div>
+
+      </form>
+
+      <div class="card-footer">
+        <div class="footer-links">
+          <a href="/cdn-cgi/l/email-protection#ef878a838380af96809a9d9f809d9b8980838680c18c8082" class="footer-link">
+            <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="4" width="16" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M2 7l8 5 8-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <span class="__cf_email__" data-cfemail="e58d8089898aa59c8a9097958a9791838a898c8acb868a88">[email&#160;protected]</span>
+          </a>
+          <a href="#" class="footer-link">
+            <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M2 10h16M10 2c-2.5 2.5-4 5-4 8s1.5 5.5 4 8M10 2c2.5 2.5 4 5 4 8s-1.5 5.5-4 8" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            yourportfolio.com
+          </a>
+        </div>
+        <span class="footer-note">Usually replies within a day</span>
+      </div>
+
+    </div>
+  </div>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    const form    = document.getElementById('contactForm');
+    const btn     = document.getElementById('submitBtn');
+    const success = document.getElementById('successMsg');
+
+    const fields = ['name', 'email', 'subject', 'message'];
+
+    function isEmpty(val) { return val.trim() === ''; }
+    function isEmail(val) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val); }
+
+    function shake(el) {
+      el.style.animation = 'none';
+      el.getBoundingClientRect();
+      el.style.animation = 'shake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97)';
+      el.addEventListener('animationend', () => { el.style.animation = ''; }, { once: true });
+    }
+
+    // Inline shake keyframes
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        15%  { transform: translateX(-5px); }
+        35%  { transform: translateX(5px); }
+        55%  { transform: translateX(-4px); }
+        75%  { transform: translateX(4px); }
+        90%  { transform: translateX(-2px); }
+      }
+      input.error, textarea.error {
+        border-color: rgba(251, 113, 133, 0.6) !important;
+        background: rgba(251, 113, 133, 0.06) !important;
+        box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.08) !important;
+      }
+    `;
+    document.head.appendChild(style);
+
+    function validate() {
+      let valid = true;
+
+      fields.forEach(id => {
+        const el = document.getElementById(id);
+        el.classList.remove('error');
+
+        if (isEmpty(el.value)) {
+          el.classList.add('error');
+          shake(el);
+          valid = false;
+        } else if (id === 'email' && !isEmail(el.value)) {
+          el.classList.add('error');
+          shake(el);
+          valid = false;
+        }
+      });
+
+      return valid;
+    }
+
+    // Clear error state on input
+    fields.forEach(id => {
+      document.getElementById(id).addEventListener('input', function () {
+        this.classList.remove('error');
+      });
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!validate()) return;
+
+      // Loading state
+      btn.classList.add('loading');
+      btn.disabled = true;
+      success.classList.remove('show');
+
+      // Simulate async send (replace with fetch() in production)
+      await new Promise(r => setTimeout(r, 1500));
+
+      // Done
+      btn.classList.remove
